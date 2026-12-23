@@ -1,394 +1,52 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Coffee Lab Training Center and Pastry in Rwanda. Professional barista training, pastry training and coffee education.">
-<title>Coffee Lab Training Center and Pastry | Rwanda</title>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Coffee Lab Training Center and Pastry | Kigali</title><meta name="description" content="Coffee Lab Training Center and Pastry in Rwanda: barista, coffee and pastry education.">
 <style>
-:root {
-  --brown: #3c2415;
-  --dark: #24150d;
-  --gold: #c69b45;
-  --cream: #fff4e0;
-  --white: #ffffff;
-  --muted: #75675c;
-}
-* { box-sizing: border-box; scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--brown);
-  line-height: 1.7;
-}
-header {
-  background: var(--dark);
-  color: white;
-  padding: 16px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-.brand { font-size: 19px; font-weight: bold; color: var(--gold); }
-nav { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-}
-nav a:hover { color: var(--gold); }
-.language {
-  background: var(--gold);
-  border: 0;
-  padding: 9px 13px;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.hero {
-  min-height: 570px;
-  padding: 100px 8%;
-  display: flex;
-  align-items: center;
-  color: white;
-  text-align: center;
-  justify-content: center;
-  background: linear-gradient(#1d100bbd,#1d100bbd),
-  url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600') center/cover;
-}
-.hero-content { max-width: 780px; }
-.hero h1 { font-size: clamp(36px,6vw,65px); line-height: 1.15; margin: 15px 0; }
-.hero p { font-size: 19px; }
-.gold { color: var(--gold); }
-.btn {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--dark);
-  text-decoration: none;
-  padding: 13px 23px;
-  margin: 8px 5px;
-  border-radius: 5px;
-  font-weight: bold;
-}
-.btn:hover { background: white; }
-section { padding: 75px 7%; }
-.section-title { text-align: center; margin-bottom: 35px; }
-.section-title h2 { font-size: 34px; margin-bottom: 5px; }
-.section-title p { color: var(--muted); }
-h2, h3 { color: var(--brown); }
-.about {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-  gap: 35px;
-  align-items: center;
-}
-.about img {
-  width: 100%;
-  border-radius: 12px;
-  min-height: 280px;
-  object-fit: cover;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 23px;
-}
-.card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 18px #00000012;
-  padding-bottom: 20px;
-}
-.card img { width: 100%; height: 210px; object-fit: cover; }
-.card h3, .card p { padding: 0 18px; }
-.card p { color: var(--muted); }
-.dark-section { background: var(--brown); color: white; }
-.dark-section h2, .dark-section h3 { color: var(--gold); }
-.dark-section p { color: #f5e9d8; }
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 20px;
-}
-.feature {
-  border: 1px solid #c69b4566;
-  border-radius: 10px;
-  padding: 22px;
-  text-align: center;
-}
-.feature strong { font-size: 30px; color: var(--gold); }
-.gallery img {
-  width: 100%;
-  height: 240px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-.quote { font-style: italic; }
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-}
-.contact-box {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-}
-footer {
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
-footer p { margin: 5px; }
-.whatsapp {
-  position: fixed;
-  bottom: 20px;
-  right: 18px;
-  background: #25d366;
-  color: white;
-  padding: 13px 18px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 3px 12px #0003;
-}
-@media(max-width:700px) {
-  header { justify-content: center; text-align: center; }
-  nav { justify-content: center; }
-  nav a { font-size: 12px; }
-  .hero { min-height: 470px; padding: 70px 5%; }
-  section { padding: 55px 5%; }
-}
-</style>
-</head>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#faf6f1;color:#251b16}header{position:sticky;top:0;background:white;z-index:5;box-shadow:0 2px 12px #0002}nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 20px;gap:12px}a{color:#87470e}nav a{text-decoration:none;color:#302219;font-weight:600}nav .brand{font-size:1.3rem;font-weight:900}.links{display:flex;gap:14px;flex-wrap:wrap}.hero{text-align:center;padding:85px 20px;background:linear-gradient(135deg,#211711,#513520);color:white}.hero h1{font-size:clamp(2rem,5vw,3.7rem);line-height:1.15;margin:16px auto}.hero p{max-width:650px;margin:15px auto 25px;color:#eee0d4}.btn,button{display:inline-block;background:#a95715;color:white;border:0;border-radius:30px;padding:12px 20px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.btn:hover,button:hover{background:#773a0d}section{max-width:1150px;margin:auto;padding:48px 20px;scroll-margin-top:100px}h2{text-align:center;font-size:2rem;margin:0 0 20px}h3{margin:0 0 10px;color:#4a3020}.intro{text-align:center;color:#665850}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}.card{background:white;border-radius:14px;padding:22px;box-shadow:0 4px 18px #39251612}.photo{height:155px;display:grid;place-items:center;background:#eadbc9;color:#63482f;border-radius:10px;text-align:center;margin-bottom:12px}.card p{margin:8px 0}.form{max-width:760px;margin:auto;background:white;padding:22px;border-radius:15px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}label{display:block;font-weight:600}input,select{width:100%;padding:10px;border:1px solid #bfb1a5;border-radius:7px;font:inherit;background:white;color:#251b16}fieldset{border:0;padding:0;margin:0}small{color:#665850}footer{background:#211711;color:white;text-align:center;padding:30px}footer a{color:#ffcb90}.notice{padding:12px;background:#f5e6d6;border-radius:8px;margin:12px 0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}#status{font-weight:600} @media(max-width:600px){nav{position:relative}.links{gap:9px;font-size:.86rem}.hero{padding:55px 16px}header{position:relative}}
 
-<body>
-
-<header>
-  <div class="brand">☕ COFFEE LAB</div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#courses">Courses</a>
-    <a href="#trainers">Trainers</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#register">Register</a>
-    <a href="#contact">Contact</a>
-    <button class="language" onclick="switchLanguage()">KIN / EN</button>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <div class="hero-content">
-    <p class="gold">WELCOME TO COFFEE LAB TRAINING CENTER</p>
-    <h1 data-en="Discover the Art of Coffee & Pastry"
-        data-rw="Menya Ubuhanga bwo Gukora Ikawa na Pastry">
-      Discover the Art of Coffee & Pastry
-    </h1>
-    <p data-en="Professional Barista Training, Pastry Training and Coffee Education in Rwanda."
-       data-rw="Amahugurwa ya Barista, gukora Pastry n'ubumenyi ku ikawa mu Rwanda.">
-       Professional Barista Training, Pastry Training and Coffee Education in Rwanda.
-    </p>
-    <a class="btn" href="#courses" data-en="Explore Our Courses" data-rw="Reba Amahugurwa Yacu">Explore Our Courses</a>
-    <a class="btn" href="#register" data-en="Join Our Training" data-rw="Iyandikishe">Join Our Training</a>
-  </div>
-</div>
-
-<section id="about">
-  <div class="about">
-    <div>
-      <h2 data-en="About Coffee Lab" data-rw="Tumenye Coffee Lab">About Coffee Lab</h2>
-      <p data-en="Welcome to Coffee Lab Training Center and Pastry, a place dedicated to practical coffee education, professional barista skills and pastry training in Rwanda."
-         data-rw="Murakaza neza muri Coffee Lab Training Center and Pastry, ahantu hagenewe kwigisha ikawa, ubuhanga bwa Barista no gukora Pastry mu Rwanda.">
-         Welcome to Coffee Lab Training Center and Pastry, a place dedicated to practical coffee education, professional barista skills and pastry training in Rwanda.
-      </p>
-      <p data-en="Our goal is to help learners build practical skills, confidence and professional knowledge for the hospitality industry."
-         data-rw="Intego yacu ni ugufasha abanyeshuri kugira ubumenyi ngiro, icyizere n'ubunyamwuga mu bijyanye na hospitality.">
-         Our goal is to help learners build practical skills, confidence and professional knowledge for the hospitality industry.
-      </p>
-      <a class="btn" href="#contact">Contact Us</a>
-    </div>
-    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900" alt="Coffee preparation">
-  </div>
-</section>
-
-<section id="courses">
-  <div class="section-title">
-    <h2>Our Training Programs</h2>
-    <p>Learn practical skills for your future career.</p>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800" alt="Barista training">
-      <h3>☕ Barista Training</h3>
-      <p>Espresso preparation, coffee brewing, grinder settings, milk steaming, latte art and customer service.</p>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800" alt="Pastry">
-      <h3>🥐 Pastry Training</h3>
-      <p>Learn baking techniques, cakes, croissants, desserts, pastry preparation and presentation.</p>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Hospitality">
-      <h3>🍽️ Hospitality Skills</h3>
-      <p>Develop professional service, communication, teamwork and customer care skills.</p>
-    </div>
-  </div>
-</section>
-
-<section class="dark-section">
-  <div class="section-title">
-    <h2>Why Choose Coffee Lab?</h2>
-    <p>Build your skills through practical learning.</p>
-  </div>
-  <div class="features">
-    <div class="feature"><strong>01</strong><h3>Practical Learning</h3><p>Learn by doing and practicing.</p></div>
-    <div class="feature"><strong>02</strong><h3>Professional Skills</h3><p>Develop skills for hospitality careers.</p></div>
-    <div class="feature"><strong>03</strong><h3>Career Growth</h3><p>Build confidence for new opportunities.</p></div>
-    <div class="feature"><strong>04</strong><h3>Quality Education</h3><p>Explore coffee and pastry techniques.</p></div>
-  </div>
-</section>
-
-<section id="trainers">
-  <div class="section-title">
-    <h2>Our Trainers</h2>
-    <p>Learn from our training team.</p>
-  </div>
-  <div class="cards">
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="Training team">
-      <h3>Professional Training Team</h3>
-      <p>Our team supports students as they develop practical skills and knowledge.</p>
-    </div>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800" alt="Pastry training">
-      <h3>Barista & Pastry Education</h3>
-      <p>Training focused on coffee preparation, baking and hospitality.</p>
-    </div>
-  </div>
-</section>
-
-<section id="gallery">
-  <div class="section-title">
-    <h2>Our Gallery</h2>
-    <p>A look into coffee, pastry and hospitality.</p>
-  </div>
-  <div class="cards gallery">
-    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800" alt="Coffee shop">
-    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800" alt="Latte art">
-    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800" alt="Dessert">
-    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800" alt="Pastry">
-  </div>
-</section>
-
-<section class="dark-section" id="videos">
-  <div class="section-title">
-    <h2>Training Videos</h2>
-    <p>Discover practical coffee and pastry lessons.</p>
-  </div>
-  <div class="feature">
-    <h3>Video Lessons Coming Soon</h3>
-    <p>Our training videos will be published here.</p>
-  </div>
-</section>
-
-<section id="certificates">
-  <div class="section-title">
-    <h2>Certificates</h2>
-    <p>Learn, practice and develop your professional skills.</p>
-  </div>
-  <div class="feature">
-    <h3>Student Certificates</h3>
-    <p>For information about course completion and certificates, please contact our training team.</p>
-  </div>
-</section>
-
-<section id="testimonials">
-  <div class="section-title">
-    <h2>Student Testimonials</h2>
-    <p>Student experiences will be shared here.</p>
-  </div>
-  <div class="feature">
-    <p class="quote">"Your learning journey starts with practical skills and dedication."</p>
-    <p>Student testimonials coming soon.</p>
-  </div>
-</section>
-
-<section id="events">
-  <div class="section-title">
-    <h2>News & Events</h2>
-    <p>Updates from Coffee Lab Training Center and Pastry.</p>
-  </div>
-  <div class="feature">
-    <h3>Latest Updates Coming Soon</h3>
-    <p>Check back for training announcements and upcoming events.</p>
-  </div>
-</section>
-
-<section id="register">
-  <div class="section-title">
-    <h2>Student Registration</h2>
-    <p>Interested in joining our training programs?</p>
-  </div>
-  <div class="feature">
-    <h3>Start Your Learning Journey</h3>
-    <p>Contact Coffee Lab for course details, registration procedures, schedules and fees.</p>
-    <a class="btn" href="#contact">Contact Us to Register</a>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-title">
-    <h2>Contact Us</h2>
-    <p>We would love to hear from you.</p>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-box">
-      <h3>📍 Location</h3>
-      <p>Rwanda</p>
-      <p>Full address to be added.</p>
-    </div>
-    <div class="contact-box">
-      <h3>📞 Phone</h3>
-      <p>Contact number to be added.</p>
-    </div>
-    <div class="contact-box">
-      <h3>💬 WhatsApp</h3>
-      <p>WhatsApp contact to be added.</p>
-    </div>
-    <div class="contact-box">
-      <h3>✉️ Email</h3>
-      <p>Email address to be added.</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <h3 class="gold">☕ COFFEE LAB TRAINING CENTER AND PASTRY</h3>
-  <p>Professional Barista Training • Pastry Training • Coffee Education</p>
-  <p>Rwanda</p>
-  <p>© 2026 Coffee Lab Training Center and Pastry. All rights reserved.</p>
-</footer>
-
-<a class="whatsapp" href="#contact">WhatsApp</a>
-
+/* Coffee Lab brand palette */
+:root{--coffee:#382218;--gold:#c77b28;--cream:#fff8ef;--green:#245747;--ink:#2b201a}
+body{background:var(--cream);color:var(--ink)}
+header{border-bottom:3px solid var(--gold)}
+nav .brand{color:var(--coffee);letter-spacing:.03em}
+nav .links a:hover{color:#a34f13;text-decoration:underline}
+.hero{background:linear-gradient(125deg,#24160f 0%,#58331e 55%,#91602d 100%);border-bottom:5px solid #d69b51}
+.hero h1{color:#fff7e9;text-shadow:0 2px 8px #0003}
+.hero p:first-child{color:#ffd28b;letter-spacing:.16em;font-weight:700}
+.btn,button{background:#a34f13;color:white}
+.btn:hover,button:hover{background:#77380c}
+h2{color:var(--coffee)}
+section:nth-of-type(even){background:#f4e8d8;border-radius:18px}
+.card,.form{border:1px solid #e5d1ba;box-shadow:0 5px 20px #4c2d1512}
+.card h3{color:#603b23}
+.photo{background:linear-gradient(135deg,#eadbc9,#f8ebdb);color:#67452d}
+#register .form{border-top:5px solid var(--green)}
+#register button{background:var(--green)}
+#register button:disabled{opacity:.6;cursor:wait}
+#contact .card{border-top:4px solid var(--gold)}
+footer{border-top:4px solid var(--gold)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid #d58b35;outline-offset:2px}
+</style></head><body>
+<header><nav><a class="brand" href="#home">☕ Coffee Lab</a><div class="links"><a href="#about">About</a><a href="#courses">Courses</a><a href="#theory">Theory</a><a href="#team">Team</a><a href="#gallery">Gallery</a><a href="#videos">Videos</a><a href="#register">Register</a><a href="#contact">Contact</a></div></nav></header>
+<main><div class="hero" id="home"><p>COFFEE LAB · RWANDA</p><h1>Coffee Lab Training Center and Pastry</h1><p>Professional barista training, coffee education and pastry learning in Rwanda.</p><a class="btn" href="#register">Register Now</a></div>
+<section id="about"><h2>About Coffee Lab</h2><p class="intro">Explore coffee preparation, practical barista skills, pastry and hospitality training.</p></section>
+<section id="courses"><h2>Training Courses</h2><div class="grid" id="courseCards"></div></section>
+<section id="theory"><h2>Barista Theory</h2><div class="grid" id="theoryCards"></div></section>
+<section id="team"><h2>Leadership</h2><div class="grid"><article class="card"><div class="photo">Founder photo</div><h3>Founder</h3><a href="https://www.instagram.com/p/DFEGQHoN26w/" target="_blank" rel="noopener">View Founder on Instagram</a><p><a href="tel:+250788208820">+250788208820</a></p></article><article class="card"><div class="photo">CEO photo</div><h3>CEO</h3><a href="https://www.instagram.com/coffeelab_kigali/">Instagram</a><p><a href="tel:+96894742515">+96894742515</a></p></article><article class="card"><div class="photo">Secretary photo</div><h3>Secretary</h3><a href="tel:+250791371751">+250791371751</a></article></div></section>
+<section id="gallery"><h2>Photo Gallery</h2><p class="intro">Coffee Lab photos will appear here when image files are added.</p><div class="grid" id="photos"></div></section>
+<section id="videos"><h2>Video Gallery</h2><p class="intro">Open Coffee Lab posts and videos on their original platforms.</p><div class="grid" id="videoLinks"></div></section>
+<section id="branches"><h2>Branches</h2><div class="grid"><article class="card"><h3>Nyamirambo</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Nyamirambo+Kigali+Rwanda">Map area</a></article><article class="card"><h3>Remera</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Remera+Kigali+Rwanda">Map area</a></article></div></section>
+<section id="register"><h2>Student Registration</h2><form class="form" id="registration"><div class="fields">
+<label>Full name<input name="fullName" required maxlength="120" autocomplete="name"></label><label>Gender<select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other / Prefer not to say</option></select></label><label>Age<input name="age" type="number" min="1" max="120" required></label><label>Nationality<input name="nationality" required maxlength="80"></label><label>Country<input name="country" required maxlength="80"></label><label>District<input name="district" maxlength="100"></label><label>Address<input name="address" maxlength="180"></label><label>Phone<input name="phone" type="tel" required maxlength="30" autocomplete="tel"></label><label>WhatsApp<input name="whatsapp" type="tel" maxlength="30"></label><label>Email<input name="email" type="email" maxlength="150" autocomplete="email"></label><label>Course<select name="course" id="course" required><option value="">Choose course</option></select></label><label>Branch<select name="branch" required><option value="">Choose branch</option><option>Nyamirambo</option><option>Remera</option></select></label></div>
+<p class="notice"><label><input type="checkbox" required style="width:auto"> I agree to send these details to Coffee Lab for registration.</label></p><button type="submit" id="submit">Submit registration</button><p id="status" role="status" aria-live="polite"></p><small>Registration is subject to confirmation by Coffee Lab. Do not enter payment details.</small></form><div class="actions" style="justify-content:center"><a class="btn" href="https://wa.me/250788208820">WhatsApp Founder</a><a class="btn" href="https://wa.me/250791371751">WhatsApp Secretary</a><a class="btn" href="https://wa.me/250794069454">WhatsApp Registration</a></div></section>
+<section id="contact"><h2>Contact Us</h2><div class="grid"><article class="card"><h3>Email</h3><a href="mailto:aminiboy77@gmail.com">aminiboy77@gmail.com</a><p><a href="mailto:COFFEELABKIGALI@GMAIL.COM">COFFEELABKIGALI@GMAIL.COM</a></p></article><article class="card"><h3>Social media</h3><p><a href="https://www.instagram.com/WORLD_COFFEELAB/">Instagram Founder</a> · <a href="https://www.instagram.com/coffeelab_kigali/">Instagram CEO</a></p><p><a href="https://www.tiktok.com/@COFFEELABKIGALI">TikTok</a> · <a href="https://www.youtube.com/@WORLDCOFFEELAB">YouTube</a> · <a href="https://x.com/WORLD_COFFEELAB">X</a></p></article></div></section></main><footer>© Coffee Lab Training Center and Pastry · Rwanda</footer>
 <script>
-let currentLanguage = "en";
-
-function switchLanguage() {
-  currentLanguage = currentLanguage === "en" ? "rw" : "en";
-  document.querySelectorAll("[data-en]").forEach(element => {
-    element.textContent = element.dataset[currentLanguage];
-  });
-}
-</script>
-
-</body>
-</html>
+const API='https://script.google.com/macros/s/AKfycbz2jARqJDaHKCtQAJI3wB2b6-f_P0PQBWLopvtEJf6YeUxVpVsvDWb5Y0AOUW9NURNg/exec';
+const courses=['Barista Training','Barista Theory','Advanced Barista','Latte Art','Coffee Brewing','Coffee Roasting','Coffee Cupping','Pastry Training','Customer Service','Hospitality Training'];
+const topics=['Introduction to Coffee','Coffee Species & Varieties','Harvesting & Processing','Coffee Roasting','Grinding & Extraction','Espresso Fundamentals','Milk Science & Steaming','Latte Art Theory','Sensory Skills & Cupping','Hygiene & Food Safety','Customer Service & Workflow','Equipment Care'];
+function cards(id,items){const el=document.getElementById(id);items.forEach(t=>{const a=document.createElement('article');a.className='card';const h=document.createElement('h3');h.textContent=t;a.append(h);el.append(a);});}cards('courseCards',courses);cards('theoryCards',topics);courses.forEach(t=>document.getElementById('course').add(new Option(t,t)));
+const photos=['Founder','CEO','Secretary','Barista Training','Latte Art','Pastry Training','Students','Graduation'];photos.forEach(t=>{const a=document.createElement('article');a.className='card';const img=document.createElement('img');img.src='images/'+t.toLowerCase().replaceAll(' ','-')+'.jpg';img.alt=t;img.style='width:100%;border-radius:10px';img.onerror=()=>{img.remove();const p=document.createElement('p');p.textContent='Photo not yet added';a.append(p);};const h=document.createElement('h3');h.textContent=t;a.append(h,img);document.getElementById('photos').append(a);});
+const reels=['DJWTyCkR1Ah','DGN2jeYN6c8','C4JPa_9t9PU','CpBlWUDo0zc','DhD9pzKo7gx','DgfWRHaIQhh','DgYBrDxRMOU','Dfo082xANKU','DhNhWMkN9LH','DhLlQMDI1C_','DhFLgXtNgB_','DhC-XuaNSoW','Dg-0ql1oCvA','Dg9eQvQtep4','Dg5Tb9FhQY7','DgUgZ0QNe-A','DgH4KWltaK9','DfmZ4auMVlh','C4tnAFetJ_f','Dg71k1-ocPK','Dd3CBL4TV6G','DfSVopRN-6-','DgcV9lFRe_j','DgAQmj_T1bu','DfkezxPzmMV','DfrXtifvYMv','DfbfS4LPPR8','DdLFdZ0SrCU','DbsbAcUAgex','DavSiCrM4Dw','DIuahMdNxKn','DIRfmkiCAT0','DIBQt_ps71N','DH2_-ras07-','C7rorCwt3Rn','DgfCE0wNpPv','DgfBmfAIOPI','DgmbDzVoZQO','Dg5s4nQtzVV','Cwvv5AdtBeH','DGTyR2VNDR6','DER38KssGzF','C4RYx_psNzw'];
+const urls=['https://www.instagram.com/coffeelab_kigali/','https://www.instagram.com/anisa_barista/','https://www.instagram.com/p/DFEGQHoN26w/',...reels.map(x=>'https://www.instagram.com/reel/'+x+'/'),...['DfT2k8Cmxzy','De1ZngNk1II','DfGx1veG7b_','DfjLBVKoG4t','CG7iVyVnSaS','DeBun8-EgdZ','Dgcv8-1iFMA'].map(x=>'https://www.instagram.com/p/'+x+'/'),...['ZSG3FWdEq','ZSG3YDdy3','ZSG3YQjjk','ZSG3YgMnP','ZSG3YEXpT','ZSG3YpKrw','ZSG32eD7V','ZSG3Y7Cm5','ZSG3YpbDj','ZSG32r23S','ZSG32Ypqg','ZSG32hXxd'].map(x=>'https://vt.tiktok.com/'+x+'/'),'https://youtube.com/shorts/eoGCjgM05CA','https://youtube.com/shorts/DrCUiIYArcU'];
+urls.forEach((url,i)=>{const a=document.createElement('a');a.className='card';a.href=url;a.target='_blank';a.rel='noopener';a.textContent=(url.includes('instagram')?'Instagram':url.includes('tiktok')?'TikTok':'YouTube')+' · View post '+(i+1);document.getElementById('videoLinks').append(a);});
+document.getElementById('registration').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=document.getElementById('submit'),s=document.getElementById('status');b.disabled=true;s.textContent='Sending registration…';try{const data=Object.fromEntries(new FormData(f));const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const result=await r.json();if(!result.message?.startsWith('Registration successful:'))throw Error(result.message||'Registration failed');s.textContent=result.message;f.reset();}catch(err){s.textContent='Registration not confirmed. Contact Coffee Lab on WhatsApp to check before trying again.';}finally{b.disabled=false;}});
+</script></body></html>
