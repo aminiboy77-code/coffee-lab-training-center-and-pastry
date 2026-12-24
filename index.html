@@ -1,335 +1,698 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coffee Lab Training Center &amp; Pastry | Kigali</title>
-  <link rel="icon" type="image/png" href="images/logo.png" />
-  <style>
-    :root {
-      --coffee: #382218;
-      --gold: #c77b28;
-      --cream: #fff8ef;
-      --white: #ffffff;
-      --ink: #2b201a;
-      --muted: #6b5a50;
-      --navy: #1b365d;
-      --green: #245747;
-      --radius: 14px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.6;
-    }
-    header {
-      background: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 3px solid var(--gold);
-      box-shadow: 0 2px 12px rgba(43, 32, 26, 0.08);
-    }
-    .nav {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.7rem 1.25rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--coffee);
-      font-weight: 900;
-      font-size: 1.3rem;
-    }
-    .brand img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: #fff;
-      border: 1.5px solid #eadcd0;
-    }
-    .brand span { color: var(--gold); }
-    .links {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .links a {
-      text-decoration: none;
-      color: var(--coffee);
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .links a:hover { color: var(--gold); }
-    .admin-pill {
-      background: var(--coffee);
-      color: #fff !important;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.84rem !important;
-    }
-    .hero {
-      background: linear-gradient(135deg, #2b1810 0%, #4b2e20 100%);
-      color: #fff;
-      text-align: center;
-      padding: 4.5rem 1.25rem;
-    }
-    .hero img {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: #fff;
-      padding: 6px;
-      object-fit: contain;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
-      font-weight: 800;
-      margin-bottom: 0.75rem;
-    }
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 1.75rem;
-      color: #f0e4da;
-      font-size: 1.1rem;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: #fff;
-      padding: 0.8rem 1.65rem;
-      border: none;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .btn:hover { background: #ad671d; }
-    .btn-dark { background: var(--coffee); }
-    .section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 4rem 1.25rem;
-    }
-    .sec-head { text-align: center; margin-bottom: 2.5rem; }
-    .sec-head h2 { font-size: 1.9rem; color: var(--coffee); margin-bottom: 0.4rem; }
-    .sec-head p { color: var(--muted); }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.5rem;
-    }
-    .card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
-    }
-    .card h3 { color: var(--coffee); margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .team-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
-      padding-bottom: 1.4rem;
-    }
-    .team-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: top;
-      background: #efe5dc;
-    }
-    .team-card h3 { margin-top: 1rem; font-size: 1.2rem; }
-    .badge {
-      display: inline-block;
-      margin-top: 0.35rem;
-      padding: 0.25rem 0.9rem;
-      background: #fdf0e1;
-      color: var(--gold);
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-    .media-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
-    }
-    .media-card img, .media-card video {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-      background: #2b1810;
-    }
-    .media-card p {
-      padding: 0.85rem 1rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--coffee);
-    }
-    .form-box {
-      max-width: 640px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 2rem;
-      border-radius: var(--radius);
-      box-shadow: 0 8px 24px rgba(43, 32, 26, 0.07);
-    }
-    .field { margin-bottom: 1.1rem; }
-    .field label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 0.35rem;
-      color: var(--coffee);
-    }
-    .field input, .field select {
-      width: 100%;
-      padding: 0.7rem 0.9rem;
-      border: 1.5px solid #dfd2c6;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .msg { margin-top: 1rem; font-weight: 700; color: var(--green); text-align: center; }
-    .admin-section {
-      background: #f3eae1;
-      border-top: 2px solid #e2d3c5;
-      border-bottom: 2px solid #e2d3c5;
-    }
-    .login-box {
-      max-width: 420px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 2rem;
-      border-radius: var(--radius);
-      text-align: center;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-    }
-    .admin-panel { display: none; }
-    .table-wrap {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      overflow-x: auto;
-      margin-bottom: 2.5rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th, td { padding: 0.7rem 0.85rem; border-bottom: 1px solid #eee4da; text-align: left; }
-    th { background: #faf3ec; color: var(--coffee); }
-    .cert-controls {
-      background: var(--white);
-      padding: 1.25rem;
-      border-radius: var(--radius);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: flex-end;
-      margin-bottom: 1.5rem;
-    }
-    .cert-controls .field { flex: 1; min-width: 190px; margin-bottom: 0; }
-    .cert-scroll { overflow-x: auto; padding-bottom: 1rem; }
-    .certificate {
-      position: relative;
-      width: 900px;
-      min-height: 620px;
-      margin: 0 auto;
-      background: #fdfbf7;
-      border: 12px solid var(--coffee);
-      outline: 3px solid var(--gold);
-      outline-offset: -18px;
-      padding: 2.8rem 3.2rem;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(0,0,0,0.14);
-    }
-    .cert-brand {
-      font-weight: 900;
-      font-size: 1.4rem;
-      letter-spacing: 2px;
-      color: var(--coffee);
-      border-bottom: 2px solid var(--gold);
-      display: inline-block;
-      padding-bottom: 0.3rem;
-      margin-bottom: 1rem;
-    }
-    .cert-brand span { color: var(--gold); }
-    .cert-title { font-family: Georgia, serif; font-size: 2.1rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
-    .cert-sub { font-size: 0.92rem; font-weight: 700; letter-spacing: 1.5px; color: var(--coffee); text-transform: uppercase; margin-bottom: 0.9rem; }
-    .cert-name { font-family: Georgia, serif; font-size: 2.1rem; font-weight: 700; color: var(--navy); border-bottom: 1.5px dashed #c8b8a8; display: inline-block; padding: 0 1.4rem 0.25rem; margin-bottom: 1rem; }
-    .cert-text { max-width: 660px; margin: 0 auto 1.2rem; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; line-height: 1.7; }
-    .cert-date { font-family: Georgia, serif; font-style: italic; font-weight: 700; margin-bottom: 2.2rem; }
-    .sigs { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
-    .sig { flex: 1; text-align: center; }
-    .sig-line { width: 86%; margin: 0 auto 0.4rem; border-top: 1.5px solid var(--coffee); }
-    .sig-who { font-weight: 800; font-size: 0.9rem; }
-    .sig-title { font-size: 0.8rem; color: var(--muted); font-style: italic; }
-    .seal {
-      width: 86px;
-      height: 86px;
-      border-radius: 50%;
-      border: 3px double var(--gold);
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-      font-weight: 800;
-    }
-    .seal img { width: 40px; height: 40px; object-fit: contain; }
-    footer {
-      background: var(--coffee);
-      color: #e8dcd2;
-      text-align: center;
-      padding: 2rem 1rem;
-      font-size: 0.92rem;
-    }
-    @media print {
-      body * { visibility: hidden; }
-      #print-cert, #print-cert * { visibility: visible; }
-      #print-cert { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Coffee Lab Training Center and Pastry</title>
+
+<style>
+:root{
+--brown:#3b2416;
+--coffee:#6f4e37;
+--gold:#c9964a;
+--cream:#fff8ed;
+--white:#ffffff;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:var(--cream);
+color:var(--brown);
+line-height:1.6;
+}
+
+header{
+background:var(--brown);
+color:white;
+text-align:center;
+padding:25px 15px;
+}
+
+.logo{
+width:120px;
+height:120px;
+object-fit:contain;
+border-radius:50%;
+background:white;
+}
+
+header h1{
+color:#f4c77c;
+margin:10px 0;
+font-size:30px;
+}
+
+nav{
+background:var(--coffee);
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:5px;
+padding:10px;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:9px 12px;
+font-weight:bold;
+border-radius:8px;
+}
+
+nav a:hover{
+background:var(--gold);
+}
+
+.hero{
+min-height:420px;
+background:
+linear-gradient(#24140999,#24140999),
+url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600')
+center/cover;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:30px 15px;
+}
+
+.hero h2{
+font-size:clamp(32px,6vw,65px);
+color:white;
+margin:10px 0;
+line-height:1.2;
+}
+
+.hero p{
+font-size:20px;
+}
+
+section{
+max-width:1150px;
+margin:auto;
+padding:35px 18px;
+scroll-margin-top:120px;
+}
+
+h2{
+color:var(--coffee);
+font-size:30px;
+border-bottom:3px solid var(--gold);
+padding-bottom:8px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:16px;
+overflow:hidden;
+padding:16px;
+box-shadow:0 4px 15px #0002;
+border:1px solid #e6d2b6;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+color:var(--coffee);
+}
+
+.leader{
+text-align:center;
+}
+
+.leader img{
+width:155px;
+height:155px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid var(--gold);
+}
+
+.btn,button{
+display:inline-block;
+background:var(--gold);
+color:var(--brown);
+padding:13px 22px;
+border:0;
+border-radius:9px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+
+.btn:hover,button:hover{
+background:#e6b76b;
+}
+
+form{
+background:white;
+padding:22px;
+border-radius:15px;
+box-shadow:0 4px 15px #0002;
+}
+
+label{
+font-weight:bold;
+}
+
+input,select,textarea{
+width:100%;
+padding:13px;
+margin:7px 0 16px;
+border:1px solid #bda58d;
+border-radius:8px;
+font-size:16px;
+}
+
+.admin{
+background:var(--brown);
+color:white;
+padding:25px;
+border-radius:15px;
+}
+
+.admin h2{
+color:#f4c77c;
+}
+
+footer{
+background:var(--brown);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+a{
+color:#92551f;
+}
+
+footer a{
+color:#f4c77c;
+}
+
+@media(max-width:600px){
+nav a{font-size:13px;padding:7px}
+section{padding:25px 14px}
+header h1{font-size:25px}
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="nav">
-      <a href="#" class="brand">
-        <img src="images/logo.png" data-base="images/logo" alt="Logo" onerror="fixImg(this)" />
-        COFFEE<span>LAB</span>
-      </a>
-      <div class="links">
-        <a href="#courses">Courses</a>
-        <a href="#team">Leadership</a>
-        <a href="#gallery">Gallery &amp; Videos</a>
-        <a href="#register">Register</a>
-        <a href="#admin" class="admin-pill">Admin</a>
-      </div>
-    </div>
-  </header>
+<header id="home">
 
-  <section class="hero">
-    <img src="images/logo.png" data-base="images/logo" alt="Coffee Lab Kigali Logo" onerror="fixImg(this)" />
+<img class="logo"
+src="logo.png"
+alt="Coffee Lab Logo"
+onerror="this.style.display='none'">
+
+<h1>COFFEE LAB RWANDA</h1>
+
+<strong>Training Center and Pastry</strong>
+
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#courses">Courses</a>
+<a href="#leadership">Leadership</a>
+<a href="#gallery">Gallery</a>
+<a href="#register">Register</a>
+<a href="#contact">Contact</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<div class="hero">
+
+<h2>Coffee Lab Training Center and Pastry</h2>
+
+<p>Professional Barista Training • Pastry • Coffee Education</p>
+
+<a class="btn" href="#register">
+Join Our Training
+</a>
+
+</div>
+
+<section id="about">
+
+<h2>About Coffee Lab</h2>
+
+<p>
+Coffee Lab Training Center and Pastry is a
+professional coffee and hospitality training
+center in Kigali, Rwanda.
+</p>
+
+<p>
+We provide theoretical and practical training
+in coffee preparation, barista skills,
+latte art, pastry and customer service.
+</p>
+
+<h3>Our Mission</h3>
+
+<p>
+To develop skilled coffee professionals
+and create employment opportunities through
+professional training.
+</p>
+
+<h3>Our Vision</h3>
+
+<p>
+To become a leading coffee education and
+pastry training center in Rwanda
+and internationally.
+</p>
+
+</section>
+
+<section id="courses">
+
+<h2>Our Training Programs</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700"
+alt="Barista Training">
+
+<h3>Professional Barista</h3>
+
+<p>
+Espresso preparation, coffee machines,
+milk steaming and customer service.
+</p>
+
+<a class="btn" href="#register">Register</a>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700"
+alt="Barista Theory">
+
+<h3>Barista Theory</h3>
+
+<p>
+Coffee history, coffee origins,
+processing, roasting, grinding,
+brewing and hygiene.
+</p>
+
+<a class="btn" href="#register">Register</a>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=700"
+alt="Latte Art">
+
+<h3>Latte Art</h3>
+
+<p>
+Milk texture, pouring techniques,
+coffee designs and presentation.
+</p>
+
+<a class="btn" href="#register">Register</a>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700"
+alt="Pastry Training">
+
+<h3>Pastry Training</h3>
+
+<p>
+Baking, pastry preparation,
+decoration and presentation.
+</p>
+
+<a class="btn" href="#register">Register</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="leadership">
+
+<h2>Our Leadership</h2>
+
+<div class="cards">
+
+<div class="card leader">
+
+<img src="founder.jpg"
+alt="Coffee Lab Founder">
+
+<h3>Founder</h3>
+
+<p>Founder of Coffee Lab</p>
+
+</div>
+
+<div class="card leader">
+
+<img src="ceo.jpg"
+alt="Coffee Lab CEO">
+
+<h3>CEO</h3>
+
+<p>Chief Executive Officer</p>
+
+</div>
+
+<div class="card leader">
+
+<img src="secretary.jpg"
+alt="Coffee Lab Secretary">
+
+<h3>Secretary</h3>
+
+<p>Administration</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="gallery">
+
+<h2>Coffee Lab Gallery</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700"
+alt="Coffee Shop">
+
+<h3>Coffee Shop</h3>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=700"
+alt="Coffee Preparation">
+
+<h3>Coffee Preparation</h3>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?w=700"
+alt="Coffee Cups">
+
+<h3>Coffee Experience</h3>
+
+</div>
+
+<div class="card">
+
+<img src="gallery1.jpg"
+alt="Coffee Lab Training"
+onerror="this.parentElement.style.display='none'">
+
+<h3>Coffee Lab Training</h3>
+
+</div>
+
+<div class="card">
+
+<img src="gallery2.jpg"
+alt="Coffee Lab Students"
+onerror="this.parentElement.style.display='none'">
+
+<h3>Our Students</h3>
+
+</div>
+
+<div class="card">
+
+<img src="gallery3.jpg"
+alt="Coffee Lab Events"
+onerror="this.parentElement.style.display='none'">
+
+<h3>Coffee Lab Events</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="register">
+
+<h2>Student Registration</h2>
+
+<form id="studentForm">
+
+<label>Full Name</label>
+
+<input name="name"
+required
+placeholder="Enter your full name">
+
+<label>Phone Number</label>
+
+<input name="phone"
+type="tel"
+required
+placeholder="+250">
+
+<label>Email Address</label>
+
+<input name="email"
+type="email"
+placeholder="Enter your email">
+
+<label>Training Program</label>
+
+<select name="course" required>
+
+<option value="">Select your course</option>
+
+<option>Professional Barista</option>
+
+<option>Barista Theory</option>
+
+<option>Latte Art</option>
+
+<option>Pastry Training</option>
+
+</select>
+
+<label>Message</label>
+
+<textarea name="message"
+rows="4"
+placeholder="Write your message"></textarea>
+
+<button type="submit" id="submitBtn">
+Register Now
+</button>
+
+<p id="status" role="status"></p>
+
+</form>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Us</h2>
+
+<p>📍 Kigali, Rwanda</p>
+
+<p>
+Founder:
+<a href="tel:+250788208820">
++250 788 208 820
+</a>
+</p>
+
+<p>
+CEO:
+<a href="tel:+96894742515">
++968 9474 2515
+</a>
+</p>
+
+<p>
+Secretary:
+<a href="tel:+250791371751">
++250 791 371 751
+</a>
+</p>
+
+<p>
+<a href="mailto:coffeelabkigali@gmail.com">
+Email Coffee Lab
+</a>
+</p>
+
+<p>
+<a href="mailto:aminiboy77@gmail.com">
+Alternative Email
+</a>
+</p>
+
+<h3>Follow Us</h3>
+
+<p>
+<a href="https://www.instagram.com/world_coffeelab/">
+Instagram Founder
+</a>
+</p>
+
+<p>
+<a href="https://www.instagram.com/coffeelab_kigali/">
+Instagram CEO
+</a>
+</p>
+
+<p>
+<a href="https://www.tiktok.com/@coffeelabkigali">
+TikTok
+</a>
+</p>
+
+<p>
+<a href="https://www.youtube.com/@WORLDCOFFEELAB">
+YouTube
+</a>
+</p>
+
+</section>
+
+<section id="admin">
+
+<div class="admin">
+
+<h2>Admin Database</h2>
+
+<p>
+Coffee Lab Administration
+</p>
+
+<a class="btn"
+href="https://script.google.com/macros/s/AKfycbz2jARqJDaHKCtQAJI3wB2b6-f_P0PQBWLopvtEJf6YeUxVpVsvDWb5Y0AOUW9NURNg/exec"
+target="_blank"
+rel="noopener">
+
+Open Admin Database
+
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<strong>
+Coffee Lab Training Center and Pastry
+</strong>
+
+<p>Professional Coffee Education</p>
+
+<p>Kigali, Rwanda</p>
+
+<p>© 2026 Coffee Lab</p>
+
+</footer>
+
+<script>
+
+const API="https://script.google.com/macros/s/AKfycbz2jARqJDaHKCtQAJI3wB2b6-f_P0PQBWLopvtEJf6YeUxVpVsvDWb5Y0AOUW9NURNg/exec";
+
+document.getElementById("studentForm")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const form=this;
+
+const btn=document.getElementById("submitBtn");
+
+const status=document.getElementById("status");
+
+btn.disabled=true;
+
+status.textContent="Sending registration...";
+
+try{
+
+const response=await fetch(API,{
+
+method:"POST",
+
+body:new URLSearchParams(new FormData(form))
+
+});
+
+const result=await response.json();
+
+if(result.success===true || result.status==="success"){
+
+status.textContent="Registration successful!";
+
+form.reset();
+
+}else{
+
+status.textContent="Registration not confirmed. Contact Coffee Lab.";
+
+}
+
+}catch(error){
+
+status.textContent="Unable to confirm registration. Contact Coffee Lab.";
+
+}
+
+btn.disabled=false;
+
+});
+
+</script>
+
+</body>
+</html>
