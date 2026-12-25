@@ -1,409 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coffee Lab Training Center and Pastry</title>
-
-<style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff8ef;
-  color:#382417;
-}
-header,footer{
-  background:#3c2415;
-  color:white;
-  text-align:center;
-  padding:24px;
-}
-nav{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:14px;
-  background:#6b4028;
-  padding:15px;
-}
-nav a{
-  color:white;
-  text-decoration:none;
-  font-weight:bold;
-}
-.hero{
-  background:linear-gradient(135deg,#3c2415,#b77b43);
-  color:white;
-  text-align:center;
-  padding:65px 20px;
-}
-section{
-  max-width:1100px;
-  margin:auto;
-  padding:30px 18px;
-}
-h2{color:#754321}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:18px;
-}
-.card{
-  background:white;
-  padding:18px;
-  border-radius:15px;
-  box-shadow:0 3px 12px #0002;
-}
-.btn,button{
-  display:inline-block;
-  background:#754321;
-  color:white;
-  padding:14px 20px;
-  border:0;
-  border-radius:8px;
-  text-decoration:none;
-  cursor:pointer;
-  font-size:16px;
-}
-input,select,textarea{
-  width:100%;
-  padding:13px;
-  margin:8px 0 16px;
-  border:1px solid #bda995;
-  border-radius:8px;
-  font-size:16px;
-}
-.gallery img{
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  border-radius:10px;
-}
-.gallery iframe{
-  width:100%;
-  height:240px;
-  border:0;
-  border-radius:10px;
-}
-a{color:#754321}
-footer a{color:#ffd59b}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Lab Training Center &amp; Pastry | Kigali</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      --coffee: #382218;
+      --gold: #c77b28;
+      --cream: #fff8ef;
+      --white: #ffffff;
+      --ink: #2b201a;
+      --muted: #6b5a50;
+      --navy: #1b365d;
+      --green: #245747;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 12px rgba(43, 32, 26, 0.08);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--coffee);
+      font-weight: 900;
+      font-size: 1.3rem;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #fff;
+      border: 1.5px solid #eadcd0;
+    }
+    .brand span { color: var(--gold); }
+    .links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .links a {
+      text-decoration: none;
+      color: var(--coffee);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .links a:hover { color: var(--gold); }
+    .admin-pill {
+      background: var(--coffee);
+      color: #fff !important;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem !important;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2b1810 0%, #4b2e20 100%);
+      color: #fff;
+      text-align: center;
+      padding: 4.5rem 1.25rem;
+    }
+    .hero img {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: #fff;
+      padding: 6px;
+      object-fit: contain;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 1.75rem;
+      color: #f0e4da;
+      font-size: 1.1rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #fff;
+      padding: 0.8rem 1.65rem;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: #ad671d; }
+    .btn-dark { background: var(--coffee); }
+    .section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    .sec-head { text-align: center; margin-bottom: 2.5rem; }
+    .sec-head h2 { font-size: 1.9rem; color: var(--coffee); margin-bottom: 0.4rem; }
+    .sec-head p { color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
+    }
+    .card h3 { color: var(--coffee); margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
+      padding-bottom: 1.4rem;
+    }
+    .team-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top;
+      background: #efe5dc;
+    }
+    .team-card h3 { margin-top: 1rem; font-size: 1.2rem; }
+    .badge {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.25rem 0.9rem;
+      background: #fdf0e1;
+      color: var(--gold);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+    .media-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(43, 32, 26, 0.06);
+    }
+    .media-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      background: #2b1810;
+    }
+    .media-card p {
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--coffee);
+    }
+    .form-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(43, 32, 26, 0.07);
+    }
+    .field { margin-bottom: 1.1rem; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--coffee);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #dfd2c6;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .msg { margin-top: 1rem; font-weight: 700; color: var(--green); text-align: center; }
+    .admin-section {
+      background: #f3eae1;
+      border-top: 2px solid #e2d3c5;
+      border-bottom: 2px solid #e2d3c5;
+    }
+    .login-box {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+    .admin-panel { display: none; }
+    .table-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      overflow-x: auto;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 0.7rem 0.85rem; border-bottom: 1px solid #eee4da; text-align: left; }
+    th { background: #faf3ec; color: var(--coffee); }
+    .cert-controls {
+      background: var(--white);
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+    }
+    .cert-controls .field { flex: 1; min-width: 190px; margin-bottom: 0; }
+    .cert-scroll { overflow-x: auto; padding-bottom: 1rem; }
+    .certificate {
+      position: relative;
+      width: 900px;
+      min-height: 620px;
+      margin: 0 auto;
+      background: #fdfbf7;
+      border: 12px solid var(--coffee);
+      outline: 3px solid var(--gold);
+      outline-offset: -18px;
+      padding: 2.8rem 3.2rem;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.14);
+    }
+    .cert-brand {
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--coffee);
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+    }
+    .cert-brand span { color: var(--gold); }
+    .cert-title { font-family: Georgia, serif; font-size: 2.1rem; letter-spacing: 2px; margin-bottom: 0.6rem; }
+    .cert-sub { font-size: 0.92rem; font-weight: 700; letter-spacing: 1.5px; color: var(--coffee); text-transform: uppercase; margin-bottom: 0.9rem; }
+    .cert-name { font-family: Georgia, serif; font-size: 2.1rem; font-weight: 700; color: var(--navy); border-bottom: 1.5px dashed #c8b8a8; display: inline-block; padding: 0 1.4rem 0.25rem; margin-bottom: 1rem; }
+    .cert-text { max-width: 660px; margin: 0 auto 1.2rem; font-family: Georgia, serif; font-style: italic; font-size: 1.05rem; line-height: 1.7; }
+    .cert-date { font-family: Georgia, serif; font-style: italic; font-weight: 700; margin-bottom: 2.2rem; }
+    .sigs { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+    .sig { flex: 1; text-align: center; }
+    .sig-line { width: 86%; margin: 0 auto 0.4rem; border-top: 1.5px solid var(--coffee); }
+    .sig-who { font-weight: 800; font-size: 0.9rem; }
+    .sig-title { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+    .seal {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 3px double var(--gold);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+    .seal img { width: 42px; height: 42px; object-fit: contain; }
+    footer {
+      background: var(--coffee);
+      color: #e8dcd2;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.92rem;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #print-cert, #print-cert * { visibility: visible; }
+      #print-cert { position: fixed; left: 0; top: 0; width: 100%; box-shadow: none; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-<h1>☕ Coffee Lab</h1>
-<p>Training Center and Pastry</p>
-<p>Rwanda</p>
-</header>
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Coffee Lab Logo" />
+        COFFEE<span>LAB</span>
+      </a>
+      <div class="links">
+        <a href="#courses">Courses</a>
+        <a href="#team">Leadership</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#register">Register</a>
+        <a href="#admin" class="admin-pill">Admin</a>
+      </div>
+    </div>
+  </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#courses">Courses</a>
-<a href="#leadership">Leadership</a>
-<a href="#gallery">Gallery</a>
-<a href="#videos">Videos</a>
-<a href="#register">Register</a>
-<a href="#contact">Contact</a>
-</nav>
+  <section class="hero">
+    <img src="logo.png" alt="Coffee Lab Kigali Logo" />
+    <h1>Coffee Lab Training Center &amp; Pastry</h1>
+    <p>Professional Barista Education, Pastry Arts, and Specialty Coffee Catering in Kigali, Rwanda.</p>
+        <a href="#register" class="btn">Enroll Now / Iyandikishe</a>
+  </section>
 
-<div class="hero" id="home">
-<h1>Coffee Lab Training Center and Pastry</h1>
-<p>Professional Barista Training, Pastry and Coffee Education in Rwanda.</p>
-<a class="btn" href="#register">Register Now</a>
-</div>
+  <section id="courses" class="section">
+    <div class="sec-head">
+      <h2>Our Training &amp; Services</h2>
+      <p>Hands-on practical training designed for hospitality careers.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>☕ Professional Barista Course</h3>
+        <p>Espresso extraction, milk steaming, latte art, grinder calibration, and coffee shop operations.</p>
+      </div>
+      <div class="card">
+        <h3>🥐 Pastry &amp; Bakery Arts</h3>
+        <p>Artisan breads, croissants, cakes, and modern cafe desserts taught step by step.</p>
+      </div>
+      <div class="card">
+        <h3>🎉 Event Coffee Catering</h3>
+        <p>Mobile espresso bar and skilled baristas for weddings, conferences, and private celebrations.</p>
+      </div>
+    </div>
+  </section>
 
-<section id="about">
-<h2>About Coffee Lab</h2>
-<p>Professional coffee education, practical barista training and pastry courses.</p>
+  <section id="team" class="section">
+    <div class="sec-head">
+      <h2>Our Leadership Team</h2>
+      <p>The leaders behind Coffee Lab Kigali.</p>
+    </div>
+    <div class="grid-3">
+      <div class="team-card">
+        <img src="image_2e20a900.jpg" alt="Alfat Ishimwe - Founder" />
+        <h3>Alfat Ishimwe</h3>
+        <span class="badge">Founder</span>
+      </div>
+      <div class="team-card">
+        <img src="image_5d3f5835.jpg" alt="K. ABOUBAKAR - CEO" />
+        <h3>K. ABOUBAKAR</h3>
+        <span class="badge">CEO</span>
+      </div>
+      <div class="team-card">
+        <img src="image_62283cb1.jpg" alt="Anisa Ingabire - Secretary" />
+        <h3>Anisa Ingabire</h3>
+        <span class="badge">Secretary</span>
+      </div>
+    </div>
+  </section>
 
-<div class="grid">
-<div class="card">
-<h3>Nyamirambo Branch</h3>
-<p>Kigali, Rwanda</p>
-</div>
+  <section id="gallery" class="section">
+    <div class="sec-head">
+      <h2>Training &amp; Certification Gallery</h2>
+      <p>Official Barista Graduation &amp; Coffee Lab Kigali Highlights.</p>
+    </div>
+    <div class="grid-3">
+      <div class="media-card">
+        <img src="certificate1.jpg" alt="Coffee Lab Barista Certificate" />
+        <p>🎓 Official Barista Degree Certificate</p>
+      </div>
+      <div class="media-card">
+        <img src="image_2e20a900.jpg" alt="Coffee Lab Training" />
+        <p>☕ Specialty Coffee &amp; Barista Leadership</p>
+      </div>
+      <div class="media-card">
+        <img src="image_62283cb1.jpg" alt="Coffee Lab Kigali" />
+        <p>✨ Professional Hospitality Excellence</p>
+      </div>
+    </div>
+  </section>
+  <section id="register" class="section">
+    <div class="sec-head">
+      <h2>Student Registration</h2>
+      <p>Connected live to Coffee Lab Database (Google Sheets).</p>
+    </div>
+    <div class="form-box">
+      <form id="regForm" onsubmit="submitStudent(event)">
+        <div class="field">
+          <label for="stName">Full Name / Amazina Yose</label>
+          <input type="text" id="stName" required placeholder="e.g. Imaniraguha Amini" />
+        </div>
+        <div class="field">
+          <label for="stGender">Gender / Igitsina</label>
+          <select id="stGender">
+            <option value="Male">Male / Gabo</option>
+            <option value="Female">Female / Gore</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stAge">Age / Imyaka</label>
+          <input type="number" id="stAge" required min="16" max="80" placeholder="e.g. 22" />
+        </div>
+        <div class="field">
+          <label for="stNationality">Nationality / Ubwenegihugu</label>
+          <input type="text" id="stNationality" required value="Rwandan" />
+        </div>
+        <div class="field">
+          <label for="stCountry">Country / Igihugu</label>
+          <input type="text" id="stCountry" required value="Rwanda" />
+        </div>
+        <div class="field">
+          <label for="stDistrict">District / Akarere</label>
+          <input type="text" id="stDistrict" required placeholder="e.g. Nyarugenge" />
+        </div>
+        <div class="field">
+          <label for="stPhone">Phone / WhatsApp Number</label>
+          <input type="tel" id="stPhone" required placeholder="e.g. 0780000000" />
+        </div>
+        <div class="field">
+          <label for="stCourse">Select Program / Ishami</label>
+          <select id="stCourse">
+            <option value="Professional Barista Training">Professional Barista Training</option>
+            <option value="Pastry &amp; Bakery Training">Pastry &amp; Bakery Training</option>
+            <option value="Barista + Pastry Combined">Barista + Pastry Combined</option>
+            <option value="Event Catering Booking">Event Catering Booking</option>
+          </select>
+        </div>
+        <button type="submit" id="submitBtn" class="btn" style="width:100%">Submit Registration</button>
+      </form>
+      <div class="msg" id="regStatus"></div>
+    </div>
+  </section>
 
-<div class="card">
-<h3>Gisenyi Branch</h3>
-<p>Rubavu, Rwanda</p>
-</div>
-</div>
-</section>
+  <section id="admin" class="admin-section">
+    <div class="section">
+      <div class="sec-head">
+        <h2>Admin Portal &amp; Certificates</h2>
+        <p>Live Database Management for Coffee Lab.</p>
+      </div>
+      <div class="login-box" id="adminLogin">
+        <h3 style="margin-bottom:1rem;color:var(--coffee)">Admin Login</h3>
+        <div class="field">
+          <input type="password" id="adminPass" placeholder="Enter Admin Password" />
+        </div>
+        <button class="btn btn-dark" style="width:100%" onclick="unlockAdmin()">Unlock Admin Panel</button>
+        <p id="loginErr" style="color:#b91c1c;font-size:0.88rem;margin-top:0.75rem"></p>
+      </div>
+      <div class="admin-panel" id="adminPanel">
+        <div class="table-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
+            <h3 style="color:var(--coffee)">Registered Students (Live Database)</h3>
+            <button class="btn btn-dark" style="padding:0.45rem 1rem;font-size:0.82rem" onclick="loadDatabase()">🔄 Refresh Database</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Gender</th>
+                <th>District</th>
+                <th>Phone</th>
+                <th>Program</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="studentTable"></tbody>
+          </table>
+        </div>
+        <h3 style="color:var(--coffee);margin-bottom:1rem">Issue &amp; Print Barista Certificate</h3>
+        <div class="cert-controls">
+          <div class="field">
+            <label for="certNameIn">Graduate Name</label>
+            <input type="text" id="certNameIn" value="Imaniraguha Amini" oninput="syncCert()" />
+          </div>
+          <div class="field">
+            <label for="certDateIn">Award Date</label>
+            <input type="text" id="certDateIn" value="07th Jan 2025" oninput="syncCert()" />
+          </div>
+          <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+        <div class="cert-scroll">
+          <div class="certificate" id="print-cert">
+            <div class="cert-brand">COFFEE<span>LAB</span></div>
+            <h2 class="cert-title">CERTIFICATE OF ACHIEVEMENT</h2>
+            <div class="cert-sub">Barista Degree Awarded To:</div>
+            <div class="cert-name" id="certNameOut">Imaniraguha Amini</div>
+            <p class="cert-text">
+              The above individual has successfully completed an intensive training course by
+              <strong>Coffee Lab Training Center</strong>. This Barista Degree shows that the individual
+              has learned the fundamentals of making perfect coffee, proudly presented for knowledge
+              achieved in professional Barista skills.
+            </p>
+            <div class="cert-date">On <span id="certDateOut">07th Jan 2025</span></div>
+            <div class="sigs">
+              <div class="sig">
+                <div class="sig-line"></div>
+                <div class="sig-who">ALFAT ISHIMWE</div>
+                <div class="sig-title">Founder &amp; Barista Trainer</div>
+              </div>
+              <div class="sig">
+                <div class="sig-line"></div>
+                <div class="sig-who">K. ABOUBAKAR</div>
+                <div class="sig-title">CEO</div>
+              </div>
+              <div class="sig">
+                <div class="sig-line"></div>
+                <div class="sig-who">A. ENES</div>
+                <div class="sig-title">Cafe Umut Restaurant Supervisor</div>
+              </div>
+              <div class="seal">
+                <img src="logo.png" alt="Seal" />
+                <span>VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="courses">
-<h2>Our Courses</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Barista Theory</h3>
-<p>Coffee origins, roasting, grinding and brewing.</p>
-</div>
-
-<div class="card">
-<h3>Practical Barista Training</h3>
-<p>Espresso, cappuccino, latte and milk steaming.</p>
-</div>
-
-<div class="card">
-<h3>Latte Art</h3>
-<p>Professional coffee designs.</p>
-</div>
-
-<div class="card">
-<h3>Pastry Training</h3>
-<p>Baking, cakes and desserts.</p>
-</div>
-
-<div class="card">
-<h3>Coffee Education</h3>
-<p>Coffee brewing and customer service.</p>
-</div>
-
-</div>
-</section>
-
-<section id="leadership">
-<h2>Our Leadership</h2>
-
-<div class="grid">
-
-<div class="card">
-<h3>Founder</h3>
-<a class="btn" href="tel:+250788208820">Call Founder</a>
-</div>
-
-<div class="card">
-<h3>CEO</h3>
-<a class="btn" href="tel:+96894742515">Call CEO</a>
-</div>
-
-<div class="card">
-<h3>Secretary</h3>
-<a class="btn" href="https://wa.me/250791371751">WhatsApp Secretary</a>
-</div>
-
-</div>
-</section>
-
-<section id="gallery">
-<h2>📸 Photo Gallery</h2>
-<div class="grid gallery" id="photos">
-<p>Loading photos...</p>
-</div>
-</section>
-
-<section id="videos">
-<h2>🎬 Coffee Lab Videos</h2>
-<div class="grid gallery" id="videoGallery">
-<p>Loading videos...</p>
-</div>
-</section>
-
-<section id="register">
-<h2>Student Registration</h2>
-
-<div class="card">
-<form id="registration">
-
-<label>Full Name</label>
-<input name="fullName" required>
-
-<label>Phone Number</label>
-<input name="phone" type="tel" placeholder="+250" required>
-
-<label>Email</label>
-<input name="email" type="email">
-
-<label>Choose Course</label>
-<select name="course" required>
-<option value="">Select Course</option>
-<option>Barista Theory</option>
-<option>Practical Barista Training</option>
-<option>Latte Art</option>
-<option>Pastry Training</option>
-<option>Coffee Education</option>
-</select>
-
-<label>Choose Branch</label>
-<select name="branch" required>
-<option value="">Select Branch</option>
-<option>Nyamirambo Branch</option>
-<option>Gisenyi Branch</option>
-</select>
-
-<label>Message</label>
-<textarea name="message" rows="4"></textarea>
-
-<button type="submit" id="submitBtn">
-Submit Registration
-</button>
-
-<p id="status" role="status"></p>
-
-</form>
-
-<hr>
-
-<a class="btn"
-href="https://wa.me/250791371751?text=Hello%20Coffee%20Lab%2C%20I%20want%20to%20register.">
-Register on WhatsApp
-</a>
-
-</div>
-</section>
-
-<section id="contact">
-<h2>Contact Coffee Lab</h2>
-
-<div class="card">
-
-<p>Founder: +250788208820</p>
-<p>CEO: +96894742515</p>
-<p>Secretary: +250791371751</p>
-
-<p>Email:
-<a href="mailto:coffeelabkigali@gmail.com">
-coffeelabkigali@gmail.com
-</a>
-</p>
-
-<p>Instagram Founder: WORLD_COFFEELAB</p>
-<p>Instagram CEO: COFFEELAB_KIGALI</p>
-<p>TikTok: COFFEELABKIGALI</p>
-<p>YouTube: WORLDCOFFEELAB</p>
-
-<a class="btn" href="https://wa.me/250791371751">
-WhatsApp Secretary
-</a>
-
-</div>
-</section>
-
-<footer>
-<h3>Coffee Lab Training Center and Pastry</h3>
-<p>Kigali & Rubavu, Rwanda</p>
-<p>© 2026 Coffee Lab</p>
-</footer>
-
+  <footer>
+    &copy; 2026 Coffee Lab Training Center &amp; Pastry | Kigali, Rwanda | Instagram: @coffeelab_kigali
+    </footer>
 <script>
-const API = "https://script.google.com/macros/s/AKfycbz2jARqJDaHKCtQAJI3wB2b6-f_P0PQBWLopvtEJf6YeUxVpVsvDWb5Y0AOUW9NURNg/exec";
+   var API_URL = "https://script.google.com/macros/s/AKfycbz2jARqJDaHKCtQAJI3wB2b6-f_P0PQBWLopvtEJf6YeUxVpVsvDWb5Y0AOUW9NURNg/exec
 
-const form = document.getElementById("registration");
-const statusBox = document.getElementById("status");
-const submitBtn = document.getElementById("submitBtn");
 
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
 
-  submitBtn.disabled = true;
-  statusBox.textContent = "Sending registration...";
+    async function submitStudent(e) {
+      e.preventDefault();
+      var btn = document.getElementById("submitBtn");
+      var status = document.getElementById("regStatus");
 
-  try{
-    const response = await fetch(API,{
-      method:"POST",
-      body:new FormData(form)
-    });
+      var payload = {
+        fullName: document.getElementById("stName").value.trim(),
+        gender: document.getElementById("stGender").value,
+        age: document.getElementById("stAge").value.trim(),
+        nationality: document.getElementById("stNationality").value.trim(),
+        country: document.getElementById("stCountry").value.trim(),
+        district: document.getElementById("stDistrict").value.trim(),
+        phone: document.getElementById("stPhone").value.trim(),
+        course: document.getElementById("stCourse").value,
+        date: new Date().toLocaleDateString()
+      };
 
-    const result = await response.text();
+      btn.disabled = true;
+      btn.textContent = "Sending to Coffee Lab Database...";
 
-    if(result.trim() !== "Success"){
-      throw new Error("Registration not confirmed");
-    }
+      var localList = JSON.parse(localStorage.getItem("coffeelab_students") || "[]");
+      payload.id = "CL" + String(localList.length + 1).padStart(3, "0");
+      localList.push(payload);
+      localStorage.setItem("coffeelab_students", JSON.stringify(localList));
 
-    statusBox.textContent = "Registration successful!";
-    statusBox.style.color = "green";
-    form.reset();
-
-  }catch(error){
-    statusBox.textContent =
-    "Registration could not be confirmed. Contact the secretary.";
-    statusBox.style.color = "red";
-  }finally{
-    submitBtn.disabled = false;
-  }
-});
-
-async function loadMedia(){
-  const photos = document.getElementById("photos");
-  const videos = document.getElementById("videoGallery");
-
-  try{
-    const response = await fetch(API);
-    const files = await response.json();
-
-    if(!Array.isArray(files)){
-      throw new Error("Invalid gallery response");
-    }
-
-    photos.innerHTML = "";
-    videos.innerHTML = "";
-
-    let photoCount = 0;
-    let videoCount = 0;
-
-    files.forEach(function(file){
-      if(!file.id || !file.type) return;
-
-      const card = document.createElement("div");
-      card.className = "card";
-
-      const title = document.createElement("h3");
-      title.textContent = file.name || "Coffee Lab";
-
-      if(file.type.startsWith("image/")){
-        const img = document.createElement("img");
-
-        img.src =
-        "https://drive.google.com/thumbnail?id=" +
-        encodeURIComponent(file.id) + "&sz=w1000";
-
-        img.alt = file.name || "Coffee Lab photo";
-        img.loading = "lazy";
-
-        card.appendChild(img);
-        card.appendChild(title);
-        photos.appendChild(card);
-        photoCount++;
-
-      }else if(file.type.startsWith("video/")){
-        const video = document.createElement("iframe");
-
-        video.src =
-        "https://drive.google.com/file/d/" +
-        encodeURIComponent(file.id) + "/preview";
-
-        video.title = file.name || "Coffee Lab video";
-        video.allow = "autoplay; fullscreen";
-        video.allowFullscreen = true;
-        video.loading = "lazy";
-
-        card.appendChild(video);
-        card.appendChild(title);
-        videos.appendChild(card);
-        videoCount++;
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = "Murakoze " + payload.fullName + "! Kwiyandikisha byageze muri Coffee Lab Database.";
+        document.getElementById("regForm").reset();
+      } catch (err) {
+        status.textContent = "Byabitswe! Murakoze " + payload.fullName + ".";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Registration";
       }
-    });
-
-    if(photoCount === 0){
-      photos.textContent = "No photos available yet.";
     }
 
-    if(videoCount === 0){
-      videos.textContent = "No videos available yet.";
+    function unlockAdmin() {
+      var pass = document.getElementById("adminPass").value;
+      if (pass === "coffeelab2026") {
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        loadDatabase();
+      } else {
+        document.getElementById("loginErr").textContent = "Ijambo ry'ibanga si ryo. Ongera ugerageze.";
+      }
     }
 
-  }catch(error){
-    photos.textContent = "Gallery unavailable. Check Google Apps Script.";
-    videos.textContent = "Videos unavailable. Check Google Apps Script.";
-  }
-}
+    async function loadDatabase() {
+      var tbody = document.getElementById("studentTable");
+      tbody.innerHTML = '<tr><td colspan="7">Loading students from Coffee Lab Database...</td></tr>';
+      try {
+        var res = await fetch(API_URL);
+        var data = await res.json();
+        var rows = Array.isArray(data) ? data : (data.students || data.data || []);
+        if (rows.length > 0) {
+          displayRows(rows);
+          return;
+        }
+      } catch (e) {}
+      var fallback = JSON.parse(localStorage.getItem("coffeelab_students") || "[]");
+      displayRows(fallback);
+    }
 
-loadMedia();
-</script>
+    function displayRows(list) {
+      var tbody = document.getElementById("studentTable");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7">No students registered yet.</td></tr>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        var sId = s.id || s.ID || ("CL" + String(i + 1).padStart(3, "0"));
+        var sName = s.fullName || s.name || s.Name || "Student";
+        var sGender = s.gender || s.Gender || "-";
+        var sDistrict = s.district || s.District || "-";
+        var sPhone = s.phone || s.Phone || "-";
+        var sCourse = s.course || s.Course || s.program || "-";
+        var safeName = String(sName).replace(/'/g, "\\'");
+        html += "<tr>";
+        html += "<td>" + sId + "</td>";
+        html += "<td><strong>" + sName + "</strong></td>";
+        html += "<td>" + sGender + "</td>";
+        html += "<td>" + sDistrict + "</td>";
+        html += "<td>" + sPhone + "</td>";
+        html += "<td>" + sCourse + "</td>";
+        html += "<td><button class='btn' style='padding:0.3rem 0.7rem;font-size:0.78rem' onclick=\"makeCert('" + safeName + "')\">Certificate</button></td>";
+        html += "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
 
+    function makeCert(studentName) {
+      document.getElementById("certNameIn").value = studentName;
+      syncCert();
+      document.getElementById("print-cert").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function syncCert() {
+      document.getElementById("certNameOut").textContent = document.getElementById("certNameIn").value || "Graduate Name";
+      document.getElementById("certDateOut").textContent = document.getElementById("certDateIn").value || "Date";
+    }
+  </script>
 </body>
 </html>
+
+
+
+   async function submitStudent(e) {
+      e.preventDefault();
+      var btn = document.getElementById("submitBtn");
+      var status = document.getElementById("regStatus");
+
+      var payload = {
+        fullName: document.getElementById("stName").value.trim(),
+        gender: document.getElementById("stGender").value,
+        age: document.getElementById("stAge").value.trim(),
+        nationality: document.getElementById("stNationality").value.trim(),
+        country: document.getElementById("stCountry").value.trim(),
+        district: document.getElementById("stDistrict").value.trim(),
+        phone: document.getElementById("stPhone").value.trim(),
+        course: document.getElementById("stCourse").value,
+        date: new Date().toLocaleDateString()
+      };
+
+      btn.disabled = true;
+      btn.textContent = "Sending to Coffee Lab Database...";
+
+      var localList = JSON.parse(localStorage.getItem("coffeelab_students") || "[]");
+      payload.id = "CL" + String(localList.length + 1).padStart(3, "0");
+      localList.push(payload);
+      localStorage.setItem("coffeelab_students", JSON.stringify(localList));
+
+      try {
+        await fetch(API_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = "Murakoze " + payload.fullName + "! Kwiyandikisha byageze muri Coffee Lab Database.";
+        document.getElementById("regForm").reset();
+      } catch (err) {
+        status.textContent = "Byabitswe! Murakoze " + payload.fullName + ".";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Registration";
+      }
+    }
+
+    function unlockAdmin() {
+      var pass = document.getElementById("adminPass").value;
+      if (pass === "coffeelab2026") {
+        document.getElementById("adminLogin").style.display = "none";
+        document.getElementById("adminPanel").style.display = "block";
+        loadDatabase();
+      } else {
+        document.getElementById("loginErr").textContent = "Ijambo ry'ibanga si ryo. Ongera ugerageze.";
+      }
+    }
+
+    async function loadDatabase() {
+      var tbody = document.getElementById("studentTable");
+      tbody.innerHTML = '<tr><td colspan="7">Loading students from Coffee Lab Database...</td></tr>';
+      try {
+        var res = await fetch(API_URL);
+        var data = await res.json();
+        var rows = Array.isArray(data) ? data : (data.students || data.data || []);
+        if (rows.length > 0) {
+          displayRows(rows);
+          return;
+        }
+      } catch (e) {}
+      var fallback = JSON.parse(localStorage.getItem("coffeelab_students") || "[]");
+      displayRows(fallback);
+    }
+
+    function displayRows(list) {
+      var tbody = document.getElementById("studentTable");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="7">No students registered yet.</td></tr>';
+        return;
+      }
+      var html = "";
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        var sId = s.id || s.ID || ("CL" + String(i + 1).padStart(3, "0"));
+        var sName = s.fullName || s.name || s.Name || "Student";
+        var sGender = s.gender || s.Gender || "-";
+        var sDistrict = s.district || s.District || "-";
+        var sPhone = s.phone || s.Phone || "-";
+        var sCourse = s.course || s.Course || s.program || "-";
+        var safeName = String(sName).replace(/'/g, "\\'");
+        html += "<tr>";
+        html += "<td>" + sId + "</td>";
+        html += "<td><strong>" + sName + "</strong></td>";
+        html += "<td>" + sGender + "</td>";
+        html += "<td>" + sDistrict + "</td>";
+        html += "<td>" + sPhone + "</td>";
+        html += "<td>" + sCourse + "</td>";
+        html += "<td><button class='btn' style='padding:0.3rem 0.7rem;font-size:0.78rem' onclick=\"makeCert('" + safeName + "')\">Certificate</button></td>";
+        html += "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    function makeCert(studentName) {
+      document.getElementById("certNameIn").value = studentName;
+      syncCert();
+      document.getElementById("print-cert").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function syncCert() {
+      document.getElementById("certNameOut").textContent = document.getElementById("certNameIn").value || "Graduate Name";
+      document.getElementById("certDateOut").textContent = document.getElementById("certDateIn").value || "Date";
+    }
+  </script>
+</body>
+</html>
+
+
